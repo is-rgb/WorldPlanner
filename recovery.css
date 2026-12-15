@@ -1,0 +1,42 @@
+﻿#recycle { position: relative; color: var(--text); font-size: 14px; gap: 7px; }
+#recycle svg { width: 18px; }
+#recycle.occupied::after {
+  content: ""; position: absolute; left: 12px; top: 0; width: 8px; height: 8px;
+  border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--surface);
+}
+#recycle:hover, .bin-restore, #undo-bar button { color: var(--accent); }
+#undo-bar {
+  display: flex; align-items: center; gap: 16px; padding: 10px 14px 10px 20px;
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 30;
+  width: max-content; max-width: min(92vw, 540px); border: 1px solid var(--border);
+  background: var(--surface); border-radius: 14px; box-shadow: 0 8px 32px #241f3530;
+  font-size: 14px;
+}
+#undo-bar span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#undo-bar button, .bin-item button { flex: none; }
+#backup-panel, #restore-list { grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; }
+#backup-panel select { width: 100%; }
+.bin-item, #restore-list label {
+  display: flex; gap: 12px; align-items: center; padding-top: 14px;
+  border-top: 1px solid var(--border); font-size: 15px;
+}
+.bin-item > div, #restore-list span { flex: 1; min-width: 0; }
+.bin-item small, #restore-list small { display: block; color: var(--muted); font-weight: 500; margin-top: 3px; }
+.bin-restore { padding: 8px 0; font-size: 14px; }
+.purge { color: var(--red); font-size: 14px; }
+.bin-restore:hover, button.purge:hover { text-decoration: underline; }
+#restore-list label { margin-top: 12px; cursor: pointer; }
+#restore-list input { width: 18px; height: 18px; margin: 0; accent-color: #6346a3; }
+@media (max-width: 950px) {
+  #recycle span { display: none; }
+  #recycle { padding: 6px; }
+  #recycle.occupied::after { left: 18px; top: 5px; }
+}
+@media (max-width: 470px) {
+  #status { display: none; }
+  .tools { gap: 4px; }
+  .bin-item { gap: 8px; }
+}
+@media (max-width: 360px) {
+  .brand { font-size: 26px; gap: 4px; }
+}

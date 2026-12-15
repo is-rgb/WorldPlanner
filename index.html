@@ -1,0 +1,194 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spawn Castle</title>
+  <meta name="theme-color" content="#6346a3">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="icon" href="assets/compass.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="map.css">
+  <link rel="stylesheet" href="project.css">
+  <link rel="stylesheet" href="recovery.css">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="materials.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="materials.js"></script>
+  <script defer src="planner-data.js"></script>
+  <script defer src="library.js"></script>
+  <script defer src="dashboard.js"></script>
+  <script defer src="map.js"></script>
+  <script defer src="project.js"></script>
+  <script defer src="recovery.js"></script>
+  <script defer src="script.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <datalist id="material-options"></datalist>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="#"><img src="assets/compass.png" alt="" width="36" height="36">WorldPlanner</a>
+      <div class="tools">
+        <span id="status" role="status"></span>
+        <button id="recycle" aria-label="Recycle bin" title="Recycle bin"><span>Recycle bin</span></button>
+        <button id="backups" aria-label="Backups" title="Backups"><span>Backups</span></button>
+        <button class="icon-btn" id="theme"></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div id="undo-bar" hidden role="status"></div>
+    <p hidden id="warning" role="alert"></p>
+    <section class="wrap" id="project-page" hidden aria-label="Project details"></section>
+    <section class="hero wrap">
+      <div class="scenery" aria-hidden="true"><span class="landscape"></span></div>
+      <div class="hero-content">
+        <a id="back" href="#" hidden>All worlds</a>
+        <h1 id="heading" tabindex="-1">Your Worlds</h1>
+        <p id="metadata" hidden></p>
+        <p id="intro">Keep all your Minecraft plans in one place.</p>
+        <div class="actions">
+          <button class="primary" id="add">New world</button>
+          <button class="secondary" id="edit-world" hidden>Edit world</button>
+          <a class="secondary" id="resume" hidden></a>
+        </div>
+      </div>
+    </section>
+    <div class="wrap workspace">
+      <aside id="sidebar" hidden>
+        <div class="row"><strong>Workspace</strong><button class="icon-btn" id="collapse"></button></div>
+        <nav id="sections" aria-label="World sections"></nav>
+      </aside>
+      <div class="content">
+      <div id="summary" hidden></div>
+      <div class="toolbar">
+        <h2 id="section-title" hidden></h2>
+        <div id="filters" role="group" aria-label="Filter"></div>
+        <div class="controls">
+          <select id="sort" aria-label="Sort worlds">
+            <option value="default">Newest first</option>
+            <option value="updated">Last updated</option>
+            <option value="name">Name A–Z</option>
+            <option value="progress">Progress</option>
+          </select>
+          <label class="search"><input id="search" type="search" placeholder="Search worlds..." aria-label="Search worlds" aria-keyshortcuts="/"><kbd aria-hidden="true">/</kbd></label>
+          <div id="views" role="group" aria-label="Layout">
+            <button class="icon-btn" id="grid" aria-label="Grid view" title="Grid view"></button>
+            <button class="icon-btn" id="list" aria-label="List view" title="List view"></button>
+          </div>
+        </div>
+      </div>
+      <section id="cards" aria-labelledby="heading"></section>
+      <section id="atlas" hidden aria-label="Coordinate map">
+        <div class="map-tools">
+          <select id="dimension" aria-label="Map dimension"><option>Overworld</option><option>Nether</option><option>The End</option></select>
+          <select id="category" aria-label="Filter locations"><option value="">All categories</option></select>
+          <button id="drop" class="primary">+ Pin at center</button>
+        </div>
+        <div id="plane" tabindex="0" aria-label="X and Z grid. Use arrow keys to pan, plus and minus to zoom.">
+          <canvas aria-hidden="true"></canvas>
+          <div id="markers"></div>
+          <span class="north">↑ N</span>
+          <div class="map-buttons">
+            <button id="closer" aria-label="Zoom in">+</button>
+            <button id="farther" aria-label="Zoom out">−</button>
+            <button id="fit">Fit</button>
+          </div>
+          <output id="center"></output>
+        </div>
+        <div class="map-body">
+          <div id="selection"></div>
+          <div class="measure">
+            <h2>Distance</h2>
+            <div class="pair">
+              <label>From<select id="from"></select></label>
+              <label>To<select id="to"></select></label>
+            </div>
+            <output id="distance" aria-live="polite"></output>
+          </div>
+        </div>
+      </section>
+      </div>
+    </div>
+  </main>
+  <footer class="wrap app-footer">
+    <span id="availability" role="status"></span>
+    <button id="install" type="button">Install app</button>
+  </footer>
+  <div id="menu" popover="manual"></div>
+  <dialog aria-labelledby="dialog-title">
+    <form id="editor">
+      <div class="row">
+        <h2 id="dialog-title"></h2>
+        <button type="button" class="icon-btn" aria-label="Close" id="close"></button>
+      </div>
+      <p hidden id="confirmation"></p>
+      <label id="destination" hidden>Destination world<select name="destination" required></select></label>
+      <label id="title-field"><span>Title</span><input name="title" required autocomplete="off"></label>
+      <fieldset id="covers" hidden><legend>World cover</legend></fieldset>
+      <div id="world-info" hidden>
+        <div class="pair">
+          <label>Game mode<select name="mode">
+            <option value="">Unspecified</option><option>Survival</option><option>Creative</option>
+            <option>Hardcore</option><option>Adventure</option><option>Spectator</option>
+          </select></label>
+          <label>Version<input name="version" placeholder="Java 1.21.4"></label>
+        </div>
+        <div class="pair">
+          <label>Seed<input name="seed" placeholder="Number or text"></label>
+          <label>Created<input type="date" name="created"></label>
+        </div>
+      </div>
+      <fieldset id="position" hidden>
+        <legend>Coordinates</legend>
+        <div class="axes">
+          <label>X<input type="number" name="x" required step="any"></label>
+          <label>Y<input type="number" name="y" required step="any"></label>
+          <label>Z<input type="number" name="z" required step="any"></label>
+        </div>
+        <label>Dimension
+          <select name="dimension"><option>Overworld</option><option>Nether</option><option>The End</option></select>
+        </label>
+        <label>Category<select name="category"></select></label>
+        <output id="conversion" aria-live="polite"></output>
+      </fieldset>
+      <label id="project-location" hidden>Coordinates (optional)
+        <input name="location" placeholder="X: 0, Y: 64, Z: 0">
+      </label>
+      <label id="details" hidden><span>Notes</span><textarea name="notes" rows="4"></textarea></label>
+      <div id="project-fields" hidden>
+        <label>Stage<select name="stage">
+          <option>Planned</option><option>In progress</option><option>Paused</option><option>Completed</option>
+        </select></label>
+        <div class="pair">
+          <label>Linked coordinate<select name="pinId"></select></label>
+          <label>Linked note<select name="noteId"></select></label>
+        </div>
+        <div class="row"><strong>Subtasks</strong><button type="button" id="new-task">+ Add subtask</button></div>
+        <div id="tasks"></div>
+        <div class="row"><strong>Materials</strong><button type="button" id="new-material">+ Add material</button></div>
+        <div id="materials"></div>
+      </div>
+      <div id="attachment" hidden>
+        <label><span>Screenshot</span><input type="file" accept="image/png,image/jpeg,image/webp" id="photo"></label>
+        <div id="preview" hidden><img alt="Screenshot preview"><button type="button" id="remove-photo">Remove</button></div>
+      </div>
+      <div id="backup-panel" hidden></div>
+      <fieldset id="restore-list" hidden><legend>Choose worlds</legend></fieldset>
+      <p class="dialog-error" role="alert" hidden></p>
+      <div class="buttons">
+        <button type="button" id="cancel" class="secondary">Cancel</button>
+        <button type="submit" class="primary" id="submit"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer style="margin-top: auto; padding-top: 12px; font-size: 11px; opacity: 0.65; line-height: 1.4;">
+  NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
+  <br>
+</footer>
+
+</body>
+</html>

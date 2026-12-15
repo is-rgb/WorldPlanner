@@ -1,0 +1,37 @@
+﻿body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+main { flex: 1; min-width: 0; }
+.app-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--border);
+  padding: 14px 0 max(18px, env(safe-area-inset-bottom));
+  gap: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+#availability { display: flex; gap: 8px; align-items: center; }
+#availability.ready svg { color: var(--green); }
+.app-footer svg { width: 17px; height: 17px; }
+#install { padding: 8px 12px; border-radius: 9px; background: var(--soft); color: var(--accent); flex: none; }
+#install:hover { background: var(--tint); }
+.search kbd {
+  pointer-events: none; position: absolute; top: 11px; right: 12px;
+  font: 600 13px/20px "DM Sans", sans-serif; width: 21px; text-align: center;
+  background: var(--page); border: 1px solid var(--border); border-radius: 5px; color: var(--muted);
+}
+.search:focus-within kbd, #search:not(:placeholder-shown) + kbd { display: none; }
+@media (pointer: coarse), (max-width: 1120px) { .search kbd { display: none; } }
+@media (max-width: 480px) {
+  #resume .resume-prefix { display: none; }
+  #resume { min-width: 0; }
+  #resume > span { min-width: 0; }
+  .app-footer { font-size: 12px; }
+  #install { padding: 9px; gap: 6px; }
+  #availability { gap: 5px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] { animation: dialog-in .14s ease-out; }
+  #install, .icon-btn, .secondary { transition: background-color .15s ease; }
+  @keyframes dialog-in { from { opacity: 0; transform: translateY(5px); } }
+}

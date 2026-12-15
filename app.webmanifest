@@ -1,0 +1,15 @@
+﻿{
+  "name": "WorldPlanner",
+  "short_name": "WorldPlanner",
+  "description": "Plan Minecraft worlds, projects, materials and coordinates offline.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f7fb",
+  "theme_color": "#6346a3",
+  "icons": [
+    {"src":"assets/icon-192.png","type":"image/png","sizes":"192x192"},
+    {"src":"assets/icon-512.png","type":"image/png","sizes":"512x512"}
+  ]
+}

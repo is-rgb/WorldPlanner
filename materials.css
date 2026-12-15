@@ -1,0 +1,58 @@
+﻿.material-symbol {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 28px; height: 28px; border-radius: 8px; color: var(--accent);
+  background: color-mix(in srgb, currentColor 12%, var(--surface));
+}
+.material-symbol svg { width: 18px; height: 18px; fill: color-mix(in srgb, currentColor 14%, transparent); }
+.material-symbol.wood { color: light-dark(#975a23,#edb47c); }
+.material-symbol.rock { color: light-dark(#606479,#b8c0dd); }
+.material-symbol.glass { color: var(--blue); }
+.material-symbol.gold { color: light-dark(#986400,#ffcf6c); }
+.material-symbol.aqua { color: light-dark(#087c86,#63ddd0); }
+.material-symbol.clay { color: light-dark(#ae4732,#ff9f87); }
+.material-symbol.green { color: var(--green); }
+.material-title, .material-badge, .shopping-head h2, .craft-head {
+  display: flex; align-items: center; gap: 9px; min-width: 0; overflow-wrap: anywhere;
+}
+.stock-name .material-title { flex: none; }
+.stock-name input[type=text] { min-width: 0; }
+.shopping { padding: 20px 22px; }
+.shopping-head { flex-wrap: wrap; }
+.shopping-head h2 { font-size: 19px; }
+.shopping-head h2 svg, .copy-shopping, .remaining-count { color: var(--accent); }
+.shopping-head small { margin-right: auto; }
+.shopping p, .shopping small, .crafting small { color: var(--muted); font-size: 13px; }
+.shopping p { margin-top: 7px; }
+.copy-shopping { padding: 7px 11px; font-size: 14px; border-radius: 8px; background: var(--soft); }
+.copy-shopping:hover { background: var(--tint); }
+.copy-shopping svg { width: 16px; height: 16px; }
+.shopping-grid {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,310px),1fr));
+  gap: 12px; margin-top: 16px; align-items: start;
+}
+.shopping-item {
+  border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+  font-size: 15px; min-width: 0; overflow-wrap: anywhere;
+}
+.shopping-item > small { display: block; margin-top: 6px; }
+.remaining-count { font-size: 19px; font-variant-numeric: tabular-nums; }
+.crafting {
+  margin-top: 10px; padding: 10px 12px; background: var(--soft); border-radius: 9px;
+  font-size: 14px; color: var(--text); overflow-wrap: anywhere;
+}
+.craft-head { justify-content: space-between; font-size: 13px; color: var(--accent); }
+.ingredients { font-weight: 650; margin-block: 3px; }
+#project-page .crafting .recipe-picker, .shopping .recipe-picker {
+  min-width: 0; width: auto; max-width: 64%; height: 30px; min-height: 0;
+  padding: 2px 5px; margin: 0; font-size: 13px;
+}
+.resource-line > div { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .shopping { padding: 14px; }
+  .shopping-head small { display: none; }
+  .shopping-head h2 { font-size: 17px; gap: 5px; }
+  .copy-shopping { padding: 7px; font-size: 13px; }
+  .stock-name .material-title { gap: 4px; }
+  .shopping-item { padding: 11px; }
+  .material-symbol { width: 23px; height: 23px; }
+}
